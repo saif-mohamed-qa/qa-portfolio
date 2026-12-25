@@ -2,9 +2,7 @@
   "info": {
     "_postman_id": "4901c3b9-bca3-4d14-b3b2-9681fbde60cb",
     "name": "API Testing",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "_exporter_id": "48031044",
-    "_collection_link": "https://go.postman.co/collection/48031044-4901c3b9-bca3-4d14-b3b2-9681fbde60cb?source=collection_link"
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
     {
@@ -262,6 +260,123 @@
         }
       },
       "response": []
+    },
+    {
+      "name": "API-07 - Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const responseJson = pm.response.json();",
+              "",
+              "pm.test(\"accessToken exists\", function () {",
+              "    pm.expect(responseJson.accessToken).to.be.a(\"string\").and.not.empty;",
+              "});",
+              "",
+              "pm.collectionVariables.set(\"accessToken\", responseJson.accessToken);",
+              "",
+              "pm.test(\"refreshToken exists\", function () {",
+              "    pm.expect(responseJson.refreshToken).to.be.a(\"string\").and.not.empty;",
+              "});",
+              "",
+              "pm.test(\"User profile data is correct\", function () {",
+              "    pm.expect(responseJson.id).to.eql(1);",
+              "    pm.expect(responseJson.username).to.eql(\"emilys\");",
+              "    pm.expect(responseJson.email).to.be.a(\"string\");",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"username\": \"emilys\",\r\n  \"password\": \"emilyspass\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://dummyjson.com/auth/login",
+          "protocol": "https",
+          "host": [
+            "dummyjson",
+            "com"
+          ],
+          "path": [
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API-08 - Get Current User",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const responseJson = pm.response.json();",
+              "",
+              "pm.test(\"Current user is Emily\", function () {",
+              "    pm.expect(responseJson.id).to.eql(1);",
+              "    pm.expect(responseJson.username).to.eql(\"emilys\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{accessToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://dummyjson.com/auth/me",
+          "protocol": "https",
+          "host": [
+            "dummyjson",
+            "com"
+          ],
+          "path": [
+            "auth",
+            "me"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "accessToken",
+      "value": ""
     }
   ]
 }

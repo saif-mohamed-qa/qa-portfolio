@@ -10,7 +10,7 @@ bug reports, SQL data validation, and API testing with Postman.
 | --- | --- | --- |
 | SauceDemo manual testing | Test cases and bug reports for Login, Sorting, Cart, Checkout, Logout | In progress — 5 Login test cases executed on the site, all Pass |
 | SQL data validation | SELECT, JOIN, GROUP BY, aggregate functions (COUNT, SUM, AVG), HAVING | In progress |
-| [API testing with Postman](03-api-testing-postman/) | 6 requests covering CRUD and a negative test, 12 automated assertions | Done — collection run: 12 passed, 0 failed |
+| [API testing with Postman](03-api-testing-postman/) | 8 requests covering CRUD, a negative test, and authentication with a token variable, 18 automated assertions | Done — collection run: 18 passed, 0 failed |
 | Mobile testing on LevelUp | Testing a Flutter gaming marketplace app (personal project, in progress) | Planned |
 | Automation | Scenarios, then a small automation framework | Planned |
 
